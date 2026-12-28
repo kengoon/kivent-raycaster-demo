@@ -93,9 +93,11 @@ class TouchControls(Widget):
                 elif button is self.pause:
                     self.game.pause()
                 return
-        walks = any(job[0] == 'walk' for job in self.jobs.values()
-                    if isinstance(job, tuple))
-        if touch.x < self.width * .4 and not walks:
+        if touch.x < self.width * .4:
+            # The newest finger walks. Sometimes a phone doesn't tell us that
+            # the last one is gone, and then the stick would be stuck.
+            self.jobs = {uid: job for uid, job in self.jobs.items()
+                         if isinstance(job, RoundButton) or job[0] != 'walk'}
             # Pressing the top of the circle has to walk ahead at once. Only if
             # your thumb is far away from the circle, it comes to your thumb.
             x, y = self.home

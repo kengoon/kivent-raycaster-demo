@@ -10,7 +10,7 @@ KINDS = {
         'pain': .6, 'hurt': 'g', 'die': 'hijkl',
         'sounds': {'see': 'posit1', 'die': 'podth1'}},
     'imp': {
-        'health': 75, 'speed': 2.2, 'near': 7, 'aim': .4, 'fire': .25,
+        'health': 75, 'speed': 2, 'near': 7, 'aim': .45, 'fire': .25,
         'pain': .4, 'hurt': 'h', 'die': 'ijklm',
         'sounds': {'see': 'bgsit1', 'die': 'bgdth1'}},
 }
@@ -109,7 +109,7 @@ class Monster:
         self.game.steer(self.entity, 0, 0, dt)
         self.show('f' if self.kind == 'soldier' else 'g')
         if self.time < 0:
-            self.state, self.rest = 'chase', uniform(.5, 1.4)
+            self.state, self.rest = 'chase', uniform(.7, 1.8)
 
     def attack(self):
         game = self.game
@@ -120,8 +120,8 @@ class Monster:
         if self.kind == 'soldier':
             game.play('pistol', self.place)
             # The farther away you are, the harder it is to hit you.
-            if game.can_see(self.place) and random() < .9 - far * .06:
-                game.hurt_player(uniform(5, 14))
+            if game.can_see(self.place) and random() < .85 - far * .07:
+                game.hurt_player(uniform(4, 12))
         elif far < 1.1:
             game.play('claw', self.place)
             game.hurt_player(uniform(10, 20))

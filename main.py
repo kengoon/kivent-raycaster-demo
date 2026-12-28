@@ -120,6 +120,9 @@ class Game(FloatLayout):
             systems_unpaused=['cymunk_physics', 'pictures'])
         self.gameworld.state = 'main'
         self.set_up_shaders()
+        # Cymunk puts a body to sleep when it stands still for 5 seconds, and
+        # a new speed doesn't wake it up: you couldn't walk any more.
+        self.physics.space.sleep_time_threshold = float('inf')
         for other in (WALL, PLAYER, MONSTER, BALL):
             self.physics.add_collision_handler(
                 BALL, other, begin_func=self.ball_touches)
