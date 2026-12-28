@@ -4,7 +4,18 @@ A small game in the style of Wolfenstein, made with KivEnt: three levels, two ki
 
 ![The game](screenshot.png)
 
-## Start it
+## Play it on Android
+
+**[Download the game (APK, 33 MB)](https://github.com/kengoon/kivent-raycaster-demo/releases/latest/download/KivEnt-3D.apk)**
+
+1. Open this page on your phone, and tap the link.
+2. Open the downloaded file. Android asks if your browser may install apps: allow it.
+3. Tap "Install", and then "Open".
+
+You need Android 7 or newer, and a 64-bit phone. Most phones from the last years are. Android warns you because the
+game isn't from the Play Store. The app is a test version: it doesn't ask for any permissions.
+
+## Start it on a computer
 
 ```bash
 python3 -m venv .venv
@@ -57,7 +68,7 @@ Everybody who hears your shot comes to look for you. A closed door keeps the noi
 Open `levels.py`. Every level is a picture made of letters: `1` is a wall, `D` is a door, `s` is a soldier.
 All letters are explained at the top of the file.
 
-## Put it on a phone
+## Build the phone apps yourself
 
 You need [KivyForge](https://github.com/ElliotGarbus/kivyforge). First copy the game into the phone projects:
 
