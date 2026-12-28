@@ -1,0 +1,121 @@
+<Small@Label>:
+    size_hint: None, None
+    size: self.texture_size
+    outline_width: 2
+    font_size: root.parent.height / 24 if root.parent else 20
+    bold: True
+
+<Icon@Image>:
+    size_hint: None, None
+    fit_mode: 'contain'
+
+<Game>:
+    # With buttons on the screen, the numbers move to the top.
+    row: self.height * (.89 if self.touch else .02)
+    Walls:
+        id: walls
+    GameWorld:
+        id: gameworld
+        gamescreenmanager: screens
+        size_of_gameworld: 20 * 1024
+        zones: {'general': 2000}
+        PositionSystem2D:
+            system_id: 'position'
+            gameworld: gameworld
+            zones: ['general']
+        RotateSystem2D:
+            system_id: 'rotate'
+            gameworld: gameworld
+            zones: ['general']
+        CymunkPhysics:
+            id: physics
+            system_id: 'cymunk_physics'
+            gameworld: gameworld
+            zones: ['general']
+            gravity: (0, 0)
+            updateable: True
+        RotateRenderer:
+            id: pictures
+            system_id: 'pictures'
+            system_names: ['pictures', 'position', 'rotate']
+            gameworld: gameworld
+            zones: ['general']
+            frame_count: 2
+            max_batches: 4
+            size_of_batches: 64
+            updateable: True
+            shader_source: app.shader('positionrotate.glsl')
+    GameScreenManager:
+        id: screens
+        GameScreen:
+            name: 'main'
+    Gun:
+        id: gun
+        opacity: 0 if root.state in ('menu', 'dead') else 1
+    # The red color when something hurts
+    Widget:
+        canvas:
+            Color:
+                rgba: .8, 0, 0, (.55 if root.state == 'dead' else root.redness)
+            Rectangle:
+                pos: self.pos
+                size: self.size
+    # Health, shells and the key
+    Icon:
+        source: app.icon_of('health')
+        size: root.height * .08, root.height * .08
+        pos: root.edge + root.height * .02, root.row
+    Small:
+        text: str(root.health)
+        color: (1, .3, .3, 1) if root.health < 30 else (1, 1, 1, 1)
+        pos: root.edge + root.height * .11, root.row + root.height * .015
+    Icon:
+        source: app.icon_of('shells')
+        size: root.height * .08, root.height * .08
+        pos: root.edge + root.height * .22, root.row
+    Small:
+        text: str(root.shells)
+        color: (1, .3, .3, 1) if root.shells < 3 else (1, 1, 1, 1)
+        pos: root.edge + root.height * .31, root.row + root.height * .015
+    Icon:
+        source: app.icon_of('key')
+        opacity: 1 if root.has_key else 0
+        size: root.height * .08, root.height * .08
+        pos: root.edge + root.height * .4, root.row
+    Small:
+        text: 'Monsters ' + root.kills
+        pos: root.width - self.width - root.edge - root.height * (.18 if root.touch else .03), root.row + root.height * .015
+    Small:
+        text: root.message
+        color: 1, .9, .4, 1
+        pos: root.center_x - self.width / 2, root.height * .8
+    Label:
+        text: app.info
+        size_hint: None, None
+        size: self.texture_size
+        pos: root.edge + 10, root.height * (.87 if root.touch else .99) - self.height
+        outline_width: 2
+    FloatLayout:
+        id: controls
+        opacity: 1 if root.state == 'play' else 0
+    # A page: the start, a pause, the end
+    BoxLayout:
+        orientation: 'vertical'
+        padding: root.height * .1
+        opacity: 0 if root.state in ('load', 'play') else 1
+        canvas.before:
+            Color:
+                rgba: 0, 0, 0, .6
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: root.title
+            font_size: root.height / 9
+            bold: True
+            color: 1, .35, .2, 1
+        Label:
+            text: root.text
+            font_size: root.height / 24
+            halign: 'center'
+            line_height: 1.3

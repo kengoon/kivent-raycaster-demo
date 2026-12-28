@@ -1,0 +1,5 @@
+--pre
+--extra-index-url https://kengoon.github.io/kivent/simple/
+kivy>=2.3.1,<3
+kivent-core
+kivent-cymunk

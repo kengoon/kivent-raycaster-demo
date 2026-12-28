@@ -1,0 +1,5 @@
+.venv
+__pycache__
+phones/*/*
+!phones/*/pyproject.toml
+.DS_Store

@@ -1,0 +1,38 @@
+[project]
+name = "kivent-3d"
+version = "1.0.0"
+description = "A small game in the style of Wolfenstein, made with KivEnt"
+requires-python = ">=3.15"
+dependencies = [
+    "kivy==3.0.0.dev202611071844",
+    "cymunk==0.0.0.dev202612271654",
+    "kivent-core==3.0.0.dev202612271806",
+    "kivent-cymunk==2.0.0.dev202612271806",
+]
+
+[tool.kivy]
+display_name = "KivEnt 3D"
+app_dir = "src"
+entry_point = "main"
+orientation = ["landscape-left", "landscape-right"]
+
+[tool.kivy.ios]
+schema_version = 1
+bundle_id = "org.kivent.game3d"
+build = 1
+deployment_target = "16.0"
+extra_index_urls = [
+    "https://kengoon.github.io/kivent/simple/",
+    "https://elliotgarbus.github.io/kivy-mobile-wheels/simple/",
+]
+exclude = ["kivy-garden", "docutils", "pygments"]
+
+[tool.kivy.ios.icons]
+source = "icon.png"
+
+[tool.kivy.ios.python]
+version = "3.15.0"
+
+# Your Apple team id isn't here. Give it on the command line: --team-id
+[tool.kivy.ios.signing]
+auto_signing = true
