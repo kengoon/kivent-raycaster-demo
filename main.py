@@ -685,6 +685,20 @@ class Game(FloatLayout):
                 canvas[name] = value
 
 
+def resize_without_waiting(dt):
+    """Window._do_resize without setting the size of the window again.
+
+    Android decides the size. When Kivy 2 sets it, too, both can wait for each
+    other forever as you come back to the game: the screen stays black.
+    https://github.com/kivy/kivy/issues/9762
+    """
+    Window.dispatch('on_pre_resize', *Window.size)
+
+
+if platform == 'android' and hasattr(Window, '_do_resize'):
+    Window._do_resize = resize_without_waiting
+
+
 class GameApp(App):
     info = StringProperty('')
     title = 'KivEnt 3D'
