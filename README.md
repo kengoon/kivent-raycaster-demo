@@ -6,7 +6,7 @@ A small game in the style of Wolfenstein, made with KivEnt: three levels, two ki
 
 ## Play it on Android
 
-**[Download the game (APK, 33 MB)](https://github.com/kengoon/kivent-raycaster-demo/releases/latest/download/KivEnt-3D.apk)**
+**[Download the game (APK, 35 MB)](https://github.com/kengoon/kivent-raycaster-demo/releases/latest/download/KivEnt-3D.apk)**
 
 1. Open this page on your phone, and tap the link.
 2. Open the downloaded file. Android asks if your browser may install apps: allow it.
